@@ -101,7 +101,7 @@ class TailCommand extends Command
     public function getTailCommand(): string
     {
         $grep = $this->option('grep')
-            ? ' | \\grep "'.$this->option('grep').'"'
+            ? " | \\grep '".str_replace("'", "'\\''", $this->option('grep'))."'"
             : '';
         $file = $this->getTailFile();
 
