@@ -45,6 +45,17 @@ class TailCommandTest extends TestCase
                 '--debug' => true,
                 '--grep' => 'test',
             ])
-            ->expectsOutput('\\tail -f -n 0 "`\\ls -t | \\head -1`" | \\grep "test"');
+            ->expectsOutput('\\tail -f -n 0 "`\\ls -t | \\head -1`" | \\grep \'test\'');
+    }
+
+    #[Test]
+    public function the_grep_pattern_is_passed_to_grep_as_is()
+    {
+        $this
+            ->artisan('tail', [
+                '--debug' => true,
+                '--grep' => 'user "$name" `id`',
+            ])
+            ->expectsOutput('\\tail -f -n 0 "`\\ls -t | \\head -1`" | \\grep \'user "$name" `id`\'');
     }
 }
