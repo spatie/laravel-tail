@@ -53,12 +53,20 @@ class TailCommandTest extends TestCase
     #[DataProvider('grepPatterns')]
     public function the_grep_pattern_is_passed_to_grep_as_is(string $pattern, string $quotedPattern)
     {
-        $this
-            ->artisan('tail', [
-                '--debug' => true,
-                '--grep' => $pattern,
-            ])
-            ->expectsOutput('\\tail -f -n 0 "`\\ls -t | \\head -1`" | \\grep '.$quotedPattern);
+        $locale = setlocale(LC_CTYPE, 0);
+        setlocale(LC_CTYPE, 'C');
+
+        try {
+            $this
+                ->artisan('tail', [
+                    '--debug' => true,
+                    '--grep' => $pattern,
+                ])
+                ->expectsOutput('\\tail -f -n 0 "`\\ls -t | \\head -1`" | \\grep '.$quotedPattern)
+                ->run();
+        } finally {
+            setlocale(LC_CTYPE, $locale);
+        }
     }
 
     public static function grepPatterns(): array
@@ -70,6 +78,7 @@ class TailCommandTest extends TestCase
             'regular expression' => ['^ERROR.*[0-9]$', "'^ERROR.*[0-9]$'"],
             'escaped regular expression' => ['\\[error\\]', "'\\[error\\]'"],
             'command substitution' => ['$(id); echo unexpected', "'$(id); echo unexpected'"],
+            'non-ASCII characters' => ['café 日本語 💥', "'café 日本語 💥'"],
         ];
     }
 }
