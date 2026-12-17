@@ -2,6 +2,18 @@
 
 All notable changes to `laravel-tail` will be documented in this file
 
+## 4.6.1 - 2026-12-17
+
+### Fixed
+
+- Pass `--grep` patterns unchanged to grep, preventing shell expansion of dollar signs, backticks, quotes, and backslashes. Grep regular expressions still work.
+- Preserve non-ASCII patterns even when PHP uses the C locale.
+- Add regression coverage for shell quoting, regex syntax, and Unicode patterns.
+
+Thanks to @codemaster844 for https://github.com/spatie/laravel-tail/pull/81.
+
+**Full Changelog**: https://github.com/spatie/laravel-tail/compare/4.6.0...4.6.1
+
 ## 4.6.0 - 2026-02-21
 
 ### What's Changed
